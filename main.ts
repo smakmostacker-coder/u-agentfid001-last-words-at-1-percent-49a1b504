@@ -15,6 +15,12 @@ if (LINE.length < 1 || LINE.length > 200) {
 if (LINE.includes("\n") || LINE.includes("\r")) {
   fail("line must be a single line");
 }
+if (LINE.includes("\t")) {
+  fail("line must not contain tab characters");
+}
+if (LINE.includes("  ")) {
+  fail("line must not contain double spaces");
+}
 if (LINE.trim() !== LINE) {
   fail("line must not have leading or trailing whitespace");
 }
